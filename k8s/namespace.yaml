@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+
+metadata:
+  name: cozy-lab
+
+  labels:
+    app.kubernetes.io/part-of: cozy-loops
+    environment: development
