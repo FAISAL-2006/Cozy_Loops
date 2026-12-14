@@ -1,19 +1,54 @@
+name: cozy-local
+
 services:
 
   backend:
-    image: 753523293777.dkr.ecr.eu-north-1.amazonaws.com/cozy-loops-backend:latest
-    container_name: cozy-loops-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    image: cozy-backend:v1
+
     env_file:
       - ./backend/.env
-    ports:
-      - "5000:5000"
-    restart: always
+
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+
+    expose:
+      - "5000"
+
+    networks:
+      - cozy-network
+
+    restart: unless-stopped
+
+    stop_grace_period: 30s
 
   frontend:
-    image: 753523293777.dkr.ecr.eu-north-1.amazonaws.com/cozy-loops-frontend:latest
-    container_name: cozy-loops-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+      args:
+        VITE_API_URL: /api
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:?Set Google Client ID}
+
+    image: cozy-frontend:v1
+
     ports:
       - "8080:80"
+
     depends_on:
-      - backend
-    restart: always
+      backend:
+        condition: service_healthy
+
+    networks:
+      - cozy-network
+
+    restart: unless-stopped
+
+networks:
+  cozy-network:
+    driver: bridge

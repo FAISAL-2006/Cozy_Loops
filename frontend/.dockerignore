@@ -1,5 +1,16 @@
 node_modules
 dist
+converge
+
+.env.*
+.env
 .git
 .gitignore
-npm-debug.log
+
+*.log
+npm-debug.log*
+
+.vscode
+.idea
+
+README.md
