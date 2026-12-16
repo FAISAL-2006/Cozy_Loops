@@ -1,3 +1,21 @@
+node-modules/
+
+dist/
+converge/
+
+.env
+.env.*
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+
+kubeconfig
+*.kubeconfig
+
 # Logs
 logs
 *.log

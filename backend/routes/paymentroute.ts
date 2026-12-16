@@ -8,8 +8,7 @@ const router = Router();
 
 
 router.post("/place-order", auth, async (req, res) => {
-    console.log("KEY inside route:", process.env.RAZORPAY_KEY_ID);
-
+   
     const { shippingAddress } = (req.body ?? {}) as {
         shippingAddress?: unknown;
     };
