@@ -1,0 +1,42 @@
+name: cozy-loops
+
+services:
+  backend:
+    image: ${ECR_REGISTRY}/cozy-loops/backend:${IMAGE_TAG}
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+
+    expose:
+      - "5000"
+
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    image: ${ECR_REGISTRY}/cozy-loops/frontend:${IMAGE_TAG}
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
