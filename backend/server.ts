@@ -32,7 +32,7 @@ app.get("/health/live",(req,res)=>{
 });
 
 //kubernetes readiness probe, databasse connection status 
-app.get("/healthy/ready",(req,res)=>{
+app.get("/health/ready",(req,res)=>{
     if(mongoose.connection.readyState === 1 && !shuttingDown) {
         res.status(200).json({status:"ready"});
     }else{
